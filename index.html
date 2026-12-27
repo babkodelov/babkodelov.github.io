@@ -3,85 +3,248 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BABCOIN MINER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BABCOIN MINER 2.1</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#0b1020;color:#edf5ff;
- font-family:Arial,sans-serif
+ margin:0;
+ background:#0b1020;
+ color:#edf5ff;
+ font-family:Arial,sans-serif;
 }
+
 header{
- text-align:center;padding:22px;
- background:#141d34;border-bottom:2px solid #00d9ff
+ text-align:center;
+ padding:20px 12px;
+ background:#141d34;
+ border-bottom:2px solid #00d9ff;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-header h1{color:#00e5ff;letter-spacing:4px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:12px}
+
+header h1{
+ color:#00e5ff;
+ letter-spacing:3px;
+ margin:5px;
+}
+
+.global-balance{
+ display:inline-block;
+ background:#202e49;
+ border:1px solid #00e5ff;
+ border-radius:12px;
+ padding:10px 25px;
+ margin-top:10px;
+ min-width:220px;
+}
+
+.global-balance strong{
+ display:block;
+ font-size:29px;
+ color:#00e5ff;
+ margin:5px;
+}
+
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:6px;
+ padding:12px;
+ background:#101a2d;
+}
+
 button{
- background:#00c9ed;color:#071321;border:0;
- padding:11px 15px;border-radius:9px;
- font-weight:bold;cursor:pointer;margin:3px
+ background:#00c9ed;
+ color:#071321;
+ border:0;
+ padding:11px 15px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:3px;
 }
-button:disabled{opacity:.35;cursor:not-allowed}
-button.secondary{background:#293954;color:white}
-main{max-width:1050px;margin:auto;padding:14px}
+
+button:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+}
+
+button.secondary{
+ background:#293954;
+ color:white;
+}
+
+button:active{
+ transform:scale(.96);
+}
+
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:14px;
+}
+
 .panel{
- background:#17233a;border:1px solid #304463;
- border-radius:14px;padding:17px;margin-bottom:15px
+ background:#17233a;
+ border:1px solid #304463;
+ border-radius:14px;
+ padding:17px;
+ margin-bottom:15px;
 }
-.balance{text-align:center;border-color:#00cfff}
-.balance h2{font-size:clamp(32px,8vw,48px);color:#00e5ff;margin:12px}
+
+.balance{
+ text-align:center;
+ border-color:#00cfff;
+}
+
+.balance h2{
+ font-size:clamp(32px,8vw,48px);
+ color:#00e5ff;
+ margin:12px;
+}
+
 .stats,.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:11px;
 }
+
 .stat,.gpu{
- background:#202e49;padding:14px;border-radius:11px;
- border:1px solid #344967
+ background:#202e49;
+ padding:14px;
+ border-radius:11px;
+ border:1px solid #344967;
 }
-.gpu{text-align:center;position:relative}
-.gpu h3{color:#70eaff;font-size:15px}
+
+.gpu{
+ text-align:center;
+}
+
+.gpu h3{
+ color:#70eaff;
+ font-size:15px;
+}
+
 .gpu-icon{
- height:95px;display:flex;align-items:center;
- justify-content:center;font-size:56px;
+ height:100px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:55px;
  background:linear-gradient(145deg,#172e4c,#283d62);
- border-radius:10px;margin-bottom:10px;
+ border-radius:10px;
+ margin-bottom:10px;
 }
-.gpu-icon span{filter:drop-shadow(0 0 10px #00d9ff)}
-.gpu small{color:#a5bad6}
-.price{color:#ffdc76;font-weight:bold}
-.bar{height:8px;background:#344661;border-radius:8px;overflow:hidden;margin:10px 0}
-.fill{height:100%;background:#00d9ff;transition:width .2s}
-.section{display:none}
-.section.active{display:block}
+
+.gpu small{
+ color:#a5bad6;
+}
+
+.price{
+ color:#ffdc76;
+ font-weight:bold;
+}
+
+.section{
+ display:none;
+}
+
+.section.active{
+ display:block;
+}
+
 #tapCoin{
- width:185px;height:185px;border-radius:50%;
- font-size:30px;color:white;
+ width:185px;
+ height:185px;
+ border-radius:50%;
+ font-size:30px;
+ color:white;
  background:radial-gradient(circle at 35% 30%,#fff19c,#e9a500 55%,#8d4a00);
  border:6px solid #ffe17c;
  box-shadow:0 0 30px #ffc400;
- transition:transform .1s
+ transition:transform .1s;
 }
-#tapCoin:active{transform:scale(.88)}
-.tap-area{position:relative;display:inline-block}
+
+#tapCoin:active{
+ transform:scale(.88);
+}
+
+.tap-area{
+ position:relative;
+ display:inline-block;
+}
+
 .float-coin{
- position:absolute;left:50%;top:20%;
- pointer-events:none;color:#ffe36b;font-size:22px;
- font-weight:bold;white-space:nowrap;
- animation:floatUp .8s ease-out forwards
+ position:absolute;
+ left:50%;
+ top:20%;
+ pointer-events:none;
+ color:#ffe36b;
+ font-size:22px;
+ font-weight:bold;
+ white-space:nowrap;
+ animation:floatUp .8s ease-out forwards;
 }
+
 @keyframes floatUp{
- to{opacity:0;transform:translate(-50%,-100px)}
+ to{
+  opacity:0;
+  transform:translate(-50%,-100px);
+ }
 }
-#combo{color:#ffc94d;font-size:22px;font-weight:bold}
-.log{font-family:monospace;color:#54f5a1;line-height:1.6}
-footer{text-align:center;color:#7187a5;padding:20px;font-size:12px}
+
+#combo{
+ color:#ffc94d;
+ font-size:22px;
+ font-weight:bold;
+}
+
+.bar{
+ height:9px;
+ background:#344661;
+ border-radius:8px;
+ overflow:hidden;
+ margin:10px 0;
+}
+
+.fill{
+ height:100%;
+ background:#00d9ff;
+ transition:width .2s;
+}
+
+.log{
+ font-family:monospace;
+ color:#54f5a1;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+footer{
+ text-align:center;
+ color:#7187a5;
+ padding:20px;
+ font-size:12px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>🪙 BABCOIN MINER</h1>
 <p>THE DIGITAL GOLD OF 2018</p>
+
+<div class="global-balance">
+<small>ОБЩИЙ БАЛАНС</small>
+<strong id="globalBalance">0.00</strong>
+<small>BABCOIN 🪙</small>
+</div>
 </header>
 
 <nav>
@@ -93,99 +256,204 @@ footer{text-align:center;color:#7187a5;padding:20px;font-size:12px}
 
 <main>
 
+<!-- MINER -->
+
 <section id="miner" class="section active">
 
 <div class="panel balance">
 <p>YOUR BALANCE</p>
-<h2 id="balance">0.0000</h2>
+
+<h2 id="balance">0.00</h2>
+
 <p>BABCOIN</p>
+
 <div class="stats">
-<div class="stat">⚡ SPEED<h3 id="speed">0</h3>BC/sec</div>
-<div class="stat">🌡 TEMP<h3 id="temp">25°C</h3></div>
-<div class="stat">🎮 GPUs<h3 id="count">0</h3></div>
+
+<div class="stat">
+⚡ SPEED
+<h3 id="speed">0</h3>
+BC/sec
 </div>
+
+<div class="stat">
+🎮 GPUs
+<h3 id="count">0</h3>
+</div>
+
+</div>
+
 <br>
-<button id="start" onclick="toggleMining()">▶ START MINING</button>
-<button class="secondary" onclick="coolDown()">❄ COOLING</button>
+
+<button id="start" onclick="toggleMining()">
+▶ START MINING
+</button>
+
 </div>
+
+<!-- TAP -->
 
 <div class="panel" style="text-align:center">
+
 <h2>🪙 BABCOIN TAP</h2>
-<p>Нажимай и собирай BABCOIN!</p>
+
+<p>Нажимай на монету и зарабатывай!</p>
+
 <div class="tap-area" id="tapArea">
-<button id="tapCoin" onclick="tapCoin()">🪙<br>TAP!</button>
+
+<button id="tapCoin" onclick="tapCoin()">
+🪙
+<br>
+TAP!
+</button>
+
 </div>
+
 <h3 id="tapPower">+1 BABCOIN / TAP</h3>
+
 <div id="combo">COMBO: 0 / 10</div>
-<div class="bar"><div id="comboBar" class="fill" style="width:0%"></div></div>
-<p id="tapMessage">Начни собирать монеты!</p>
-<p style="color:#ffc94d">🔥 Каждые 10 тапов: +10 BABCOIN</p>
+
+<div class="bar">
+<div id="comboBar" class="fill" style="width:0%"></div>
 </div>
 
-<div class="panel">
-<h3>🌡 FARM TEMPERATURE</h3>
-<div class="bar"><div id="heatbar" class="fill"></div></div>
-<p id="heatmessage">Охлаждение работает нормально.</p>
+<p id="tapMessage">
+Начни собирать монеты!
+</p>
+
+<p style="color:#ffc94d">
+🔥 Каждые 10 тапов: +10 BABCOIN
+</p>
+
 </div>
 
+<!-- GPU FARM -->
+
 <div class="panel">
-<h2>MY GPU FARM</h2>
+
+<h2>🎮 MY GPU FARM</h2>
+
 <div class="cards" id="mycards"></div>
+
 </div>
 
 </section>
+
+<!-- GPU MARKET -->
 
 <section id="market" class="section">
+
 <div class="panel">
+
 <h2>🎮 GPU MARKET</h2>
+
 <p>Покупай видеокарты и увеличивай скорость майнинга.</p>
+
 <div class="cards" id="shop"></div>
+
 </div>
+
 </section>
+
+<!-- TAP SHOP -->
 
 <section id="clickshop" class="section">
+
 <div class="panel">
+
 <h2>⚡ TAP SHOP</h2>
-<p>Улучшай силу каждого нажатия.</p>
+
+<p>Улучшай силу каждого нажатия на монету.</p>
+
 <div class="cards" id="tapShop"></div>
+
 </div>
+
 </section>
+
+<!-- PROFILE -->
 
 <section id="profile" class="section">
+
 <div class="panel">
+
 <h2>🏆 PLAYER PROFILE</h2>
+
 <h3 id="rank">NOVICE MINER</h3>
-<p>Всего заработано: <b id="total">0</b> BABCOIN</p>
-<p>Куплено видеокарт: <b id="purchases">0</b></p>
-<p>Всего нажатий: <b id="taps">0</b></p>
-<p>Улучшений клика: <b id="tapLevel">0</b></p>
+
+<p>
+Всего заработано:
+<b id="total">0</b> BABCOIN
+</p>
+
+<p>
+Куплено видеокарт:
+<b id="purchases">0</b>
+</p>
+
+<p>
+Всего нажатий:
+<b id="taps">0</b>
+</p>
+
+<p>
+Уровень клика:
+<b id="tapLevel">0</b>
+</p>
+
 </div>
+
 <div class="panel">
+
 <h2>🏅 ACHIEVEMENTS</h2>
+
 <div id="achievements"></div>
+
 </div>
+
 <div class="panel">
+
 <h2>🎁 DAILY BONUS</h2>
-<button onclick="dailyBonus()">CLAIM REWARD</button>
+
+<button onclick="dailyBonus()">
+CLAIM REWARD
+</button>
+
 <p id="bonusMessage"></p>
+
 </div>
+
 </section>
 
 <div class="panel">
+
 <h3>💻 SYSTEM LOG</h3>
-<div id="log" class="log">> BABCOIN SYSTEM ONLINE</div>
+
+<div id="log" class="log">
+> BABCOIN SYSTEM ONLINE
 </div>
 
-<button class="secondary" onclick="resetGame()">RESET GAME</button>
+</div>
+
+<div style="text-align:center">
+
+<button class="secondary" onclick="resetGame()">
+RESET GAME
+</button>
+
+</div>
 
 </main>
 
 <footer>
 BABCOIN MINER · 2018 EDITION
-<br>Virtual game currency. No real cryptocurrency mining.
+<br>
+Virtual game currency. No real cryptocurrency mining.
 </footer>
 
 <script>
+
+// GPU CATALOG
+
 const catalog=[
 ["GTX 750 Ti",.01,10,"🟩"],
 ["GTX 950",.02,25,"🎮"],
@@ -214,252 +482,579 @@ const catalog=[
 ["RTX 5090",6.00,75000,"👑"]
 ];
 
+// TAP UPGRADES
+
 const tapUpgrades=[
- {name:"Better Finger",desc:"+1 BABCOIN к силе тапа",cost:50,power:1,icon:"👆"},
- {name:"Double Tap",desc:"+2 BABCOIN к силе тапа",cost:200,power:2,icon:"✌️"},
- {name:"Turbo Finger",desc:"+5 BABCOIN к силе тапа",cost:700,power:5,icon:"⚡"},
- {name:"Golden Touch",desc:"+10 BABCOIN к силе тапа",cost:2000,power:10,icon:"🪙"},
- {name:"Super Click",desc:"+25 BABCOIN к силе тапа",cost:6000,power:25,icon:"🔥"},
- {name:"Mega Click",desc:"+50 BABCOIN к силе тапа",cost:15000,power:50,icon:"💥"},
- {name:"Ultra Click",desc:"+100 BABCOIN к силе тапа",cost:40000,power:100,icon:"🚀"},
- {name:"Legendary Touch",desc:"+250 BABCOIN к силе тапа",cost:100000,power:250,icon:"👑"},
- {name:"BABCOIN Master",desc:"+500 BABCOIN к силе тапа",cost:250000,power:500,icon:"🌟"},
- {name:"Infinity Click",desc:"+1000 BABCOIN к силе тапа",cost:750000,power:1000,icon:"🌌"}
+["Better Finger","+1 BABCOIN к силе тапа",50,1,"👆"],
+["Double Tap","+2 BABCOIN к силе тапа",200,2,"✌️"],
+["Turbo Finger","+5 BABCOIN к силе тапа",700,5,"⚡"],
+["Golden Touch","+10 BABCOIN к силе тапа",2000,10,"🪙"],
+["Super Click","+25 BABCOIN к силе тапа",6000,25,"🔥"],
+["Mega Click","+50 BABCOIN к силе тапа",15000,50,"💥"],
+["Ultra Click","+100 BABCOIN к силе тапа",40000,100,"🚀"],
+["Legendary Touch","+250 BABCOIN к силе тапа",100000,250,"👑"],
+["BABCOIN Master","+500 BABCOIN к силе тапа",250000,500,"🌟"],
+["Infinity Click","+1000 BABCOIN к силе тапа",750000,1000,"🌌"]
 ];
+
+// GAME DATA
 
 function fresh(){
  return {
- balance:0,total:0,mining:false,temp:25,
- gpus:[],tapPower:1,tapLevel:0,taps:0,
- purchases:0,overclock:0,cooling:0,
- achievements:[],lastBonus:""
+  balance:0,
+  total:0,
+  mining:false,
+  gpus:[],
+  tapPower:1,
+  tapLevel:0,
+  taps:0,
+  purchases:0,
+  achievements:[],
+  lastBonus:""
  };
 }
 
 let game;
+
 try{
  game=JSON.parse(localStorage.getItem("babcoin_save"))||fresh();
- if(!Array.isArray(game.gpus))game=fresh();
-}catch(e){game=fresh()}
+
+ if(
+  !game||
+  typeof game!=="object"||
+  !Array.isArray(game.gpus)
+ ){
+  game=fresh();
+ }
+
+}catch(e){
+ game=fresh();
+}
+
+// Old save compatibility
+
+game.balance=Number(game.balance)||0;
+game.total=Number(game.total)||0;
+game.tapPower=Number(game.tapPower)||1;
+game.tapLevel=Number(game.tapLevel)||0;
+game.taps=Number(game.taps)||0;
+game.purchases=Number(game.purchases)||0;
+
+game.achievements=Array.isArray(game.achievements)?
+game.achievements:[];
+
+game.gpus=game.gpus.filter(g=>
+ Number.isInteger(g.id)&&
+ g.id>=0&&g.id<catalog.length
+);
+
+// Mining never starts automatically
 
 game.mining=false;
-let combo=0,comboTimer=null,lastTick=Date.now();
+
+let combo=0;
+let comboTimer=null;
+let lastTick=Date.now();
+
+// SAVE
 
 function save(){
- localStorage.setItem("babcoin_save",JSON.stringify(game));
+ localStorage.setItem(
+  "babcoin_save",
+  JSON.stringify(game)
+ );
 }
-function log(t){
- document.getElementById("log").innerText="> "+t;
+
+// LOG
+
+function log(message){
+ document.getElementById("log").innerText=
+ "> "+message;
 }
+
+// NAVIGATION
+
 function showTab(id){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll(".section")
+ .forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ document.getElementById(id)
+ .classList.add("active");
+
 }
+
+// MINING CALCULATIONS
+
 function speed(){
- return game.gpus.reduce((s,g)=>s+catalog[g.id][1]*g.level,0);
+
+ return game.gpus.reduce((sum,g)=>{
+  return sum+catalog[g.id][1]*g.level;
+ },0);
+
 }
-function efficiency(){
- return game.temp>85?Math.max(.25,1-(game.temp-85)/40):1;
+
+// TAP SYSTEM
+
+function tapCoin(){
+
+ const reward=game.tapPower;
+
+ game.balance+=reward;
+ game.total+=reward;
+ game.taps++;
+
+ combo++;
+
+ let bonus=0;
+
+ if(combo>=10){
+
+  bonus=10;
+
+  game.balance+=bonus;
+  game.total+=bonus;
+
+  combo=0;
+
+  document.getElementById("tapMessage")
+  .innerText="🔥 COMBO BONUS +10 BABCOIN!";
+
+ }else{
+
+  document.getElementById("tapMessage")
+  .innerText="+"+reward+" BABCOIN!";
+
+ }
+
+ document.getElementById("combo").innerText=
+ "COMBO: "+combo+" / 10";
+
+ document.getElementById("comboBar").style.width=
+ combo*10+"%";
+
+ const floating=document.createElement("div");
+
+ floating.className="float-coin";
+ floating.innerText="+"+(reward+bonus)+" BABCOIN";
+
+ document.getElementById("tapArea")
+ .appendChild(floating);
+
+ setTimeout(()=>floating.remove(),850);
+
+ clearTimeout(comboTimer);
+
+ comboTimer=setTimeout(()=>{
+
+  combo=0;
+
+  document.getElementById("combo")
+  .innerText="COMBO: 0 / 10";
+
+  document.getElementById("comboBar")
+  .style.width="0%";
+
+ },2000);
+
+ log("TAP! +"+(reward+bonus)+" BABCOIN");
+
+ update();
+
 }
+
+// GPU PURCHASE
+
+function buyGPU(id){
+
+ const gpu=catalog[id];
+
+ if(game.gpus.some(g=>g.id===id))return;
+
+ if(game.balance<gpu[2])return;
+
+ game.balance-=gpu[2];
+
+ game.gpus.push({
+  id:id,
+  level:1
+ });
+
+ game.purchases++;
+
+ log("GPU PURCHASED: "+gpu[0]);
+
+ update();
+
+}
+
+// GPU UPGRADE
+
+function upgradeGPU(id){
+
+ const gpu=game.gpus.find(g=>g.id===id);
+
+ if(!gpu)return;
+
+ const cost=Math.floor(
+  catalog[id][2]*.6*gpu.level+50
+ );
+
+ if(game.balance<cost)return;
+
+ game.balance-=cost;
+ gpu.level++;
+
+ log("GPU UPGRADED: "+catalog[id][0]);
+
+ update();
+
+}
+
+// TAP UPGRADES
+
+function buyTap(id){
+
+ if(id!==game.tapLevel)return;
+
+ const upgrade=tapUpgrades[id];
+
+ if(!upgrade)return;
+
+ if(game.balance<upgrade[2])return;
+
+ game.balance-=upgrade[2];
+
+ game.tapPower+=upgrade[3];
+
+ game.tapLevel++;
+
+ log("TAP UPGRADE: "+upgrade[0]);
+
+ update();
+
+}
+
+// MINING START / STOP
+
+function toggleMining(){
+
+ game.mining=!game.mining;
+
+ lastTick=Date.now();
+
+ log(
+  game.mining?
+  "MINING STARTED":
+  "MINING STOPPED"
+ );
+
+ update();
+
+}
+
+// DAILY BONUS
+
+function dailyBonus(){
+
+ const day=new Date().toLocaleDateString();
+
+ if(game.lastBonus===day){
+
+  document.getElementById("bonusMessage")
+  .innerText="Бонус уже получен сегодня!";
+
+  return;
+
+ }
+
+ const reward=100;
+
+ game.balance+=reward;
+ game.total+=reward;
+
+ game.lastBonus=day;
+
+ document.getElementById("bonusMessage")
+ .innerText="+"+reward+" BABCOIN!";
+
+ log("DAILY BONUS CLAIMED");
+
+ update();
+
+}
+
+// ACHIEVEMENTS
+
+function updateAchievements(){
+
+ const achievements=[
+
+ ["first","FIRST COIN",
+ "Получить первую монету",
+ game.total>=1],
+
+ ["hundred","MINER",
+ "Накопить 100 BABCOIN",
+ game.total>=100],
+
+ ["thousand","PRO MINER",
+ "Накопить 1000 BABCOIN",
+ game.total>=1000],
+
+ ["collector","GPU COLLECTOR",
+ "Купить 3 видеокарты",
+ game.purchases>=3],
+
+ ["tapper","TAP MASTER",
+ "Сделать 100 нажатий",
+ game.taps>=100],
+
+ ["clicker","SUPER CLICKER",
+ "Улучшить силу тапа",
+ game.tapLevel>=3]
+
+ ];
+
+ achievements.forEach(a=>{
+
+  if(
+   a[3]&&
+   !game.achievements.includes(a[0])
+  ){
+   game.achievements.push(a[0]);
+  }
+
+ });
+
+ document.getElementById("achievements")
+ .innerHTML=achievements.map(a=>
+  `<p>${
+   game.achievements.includes(a[0])?"🏆":"🔒"
+  } ${a[1]} — ${a[2]}</p>`
+ ).join("");
+
+}
+
+// MAIN UPDATE
+
 function update(){
- document.getElementById("balance").innerText=game.balance.toFixed(2);
- document.getElementById("speed").innerText=(speed()*efficiency()).toFixed(2);
- document.getElementById("count").innerText=game.gpus.length;
- document.getElementById("temp").innerText=Math.round(game.temp)+"°C";
- document.getElementById("total").innerText=game.total.toFixed(2);
- document.getElementById("purchases").innerText=game.purchases;
- document.getElementById("taps").innerText=game.taps;
- document.getElementById("tapLevel").innerText=game.tapLevel;
- document.getElementById("tapPower").innerText="+"+game.tapPower+" BABCOIN / TAP";
- document.getElementById("start").innerText=game.mining?"■ STOP MINING":"▶ START MINING";
 
- document.getElementById("heatbar").style.width=Math.min(100,game.temp)+"%";
- document.getElementById("heatmessage").innerText=
- game.temp>85?"⚠ OVERHEATING! Эффективность снижена!":"Охлаждение работает нормально.";
+ const balanceText=game.balance.toFixed(2);
 
- document.getElementById("mycards").innerHTML=game.gpus.map(g=>{
-  let c=catalog[g.id];
-  let cost=Math.floor(c[2]*.6*g.level+50);
-  return `<div class="gpu">
-   <div class="gpu-icon"><span>${c[3]}</span></div>
+ document.getElementById("globalBalance")
+ .innerText=balanceText;
+
+ document.getElementById("balance")
+ .innerText=balanceText;
+
+ document.getElementById("speed")
+ .innerText=speed().toFixed(2);
+
+ document.getElementById("count")
+ .innerText=game.gpus.length;
+
+ document.getElementById("total")
+ .innerText=game.total.toFixed(2);
+
+ document.getElementById("purchases")
+ .innerText=game.purchases;
+
+ document.getElementById("taps")
+ .innerText=game.taps;
+
+ document.getElementById("tapLevel")
+ .innerText=game.tapLevel;
+
+ document.getElementById("tapPower")
+ .innerText="+"+game.tapPower+" BABCOIN / TAP";
+
+ document.getElementById("start").innerText=
+ game.mining?
+ "■ STOP MINING":
+ "▶ START MINING";
+
+ // GPU FARM
+
+ document.getElementById("mycards").innerHTML=
+ game.gpus.map(g=>{
+
+  const c=catalog[g.id];
+
+  const cost=Math.floor(
+   c[2]*.6*g.level+50
+  );
+
+  return `
+  <div class="gpu">
+
+   <div class="gpu-icon">${c[3]}</div>
+
    <h3>${c[0]}</h3>
+
    <p>LEVEL ${g.level}</p>
-   <small>${(c[1]*g.level).toFixed(2)} BC/sec</small>
-   <p class="price">${cost} BABCOIN</p>
-   <button onclick="upgradeGPU(${g.id})" ${game.balance<cost?"disabled":""}>UPGRADE</button>
-  </div>`;
- }).join("")||"<p>Пока нет видеокарт. Купи первую в магазине!</p>";
 
- document.getElementById("shop").innerHTML=catalog.map((c,id)=>{
-  let owned=game.gpus.some(g=>g.id===id);
-  return `<div class="gpu">
-   <div class="gpu-icon"><span>${c[3]}</span></div>
+   <small>
+   ${(c[1]*g.level).toFixed(2)} BC/sec
+   </small>
+
+   <p class="price">
+   ${cost.toLocaleString("ru-RU")} BABCOIN
+   </p>
+
+   <button
+   onclick="upgradeGPU(${g.id})"
+   ${game.balance<cost?"disabled":""}>
+   UPGRADE
+   </button>
+
+  </div>
+  `;
+
+ }).join("")||
+ "<p>Купи первую видеокарту в магазине!</p>";
+
+ // GPU SHOP
+
+ document.getElementById("shop").innerHTML=
+ catalog.map((c,id)=>{
+
+  const owned=game.gpus.some(g=>g.id===id);
+
+  return `
+  <div class="gpu">
+
+   <div class="gpu-icon">${c[3]}</div>
+
    <h3>${c[0]}</h3>
-   <small>Производительность: ${c[1]} BC/sec</small>
-   <p class="price">${c[2].toLocaleString("ru-RU")} BABCOIN</p>
-   <button onclick="buyGPU(${id})" ${owned||game.balance<c[2]?"disabled":""}>
+
+   <small>
+   Производительность: ${c[1]} BC/sec
+   </small>
+
+   <p class="price">
+   ${c[2].toLocaleString("ru-RU")} BABCOIN
+   </p>
+
+   <button
+   onclick="buyGPU(${id})"
+   ${owned||game.balance<c[2]?"disabled":""}>
    ${owned?"КУПЛЕНО":"КУПИТЬ"}
    </button>
-  </div>`;
+
+  </div>
+  `;
+
  }).join("");
 
- document.getElementById("tapShop").innerHTML=tapUpgrades.map((u,id)=>{
-  let bought=game.tapLevel>id;
-  return `<div class="gpu">
-   <div class="gpu-icon">${u.icon}</div>
-   <h3>${u.name}</h3>
-   <small>${u.desc}</small>
-   <p class="price">${u.cost.toLocaleString("ru-RU")} BABCOIN</p>
-   <button onclick="buyTap(${id})"
-   ${bought||game.balance<u.cost?"disabled":""}>
-   ${bought?"КУПЛЕНО":"УЛУЧШИТЬ"}
+ // TAP SHOP
+
+ document.getElementById("tapShop").innerHTML=
+ tapUpgrades.map((u,id)=>{
+
+  const bought=game.tapLevel>id;
+  const locked=id!==game.tapLevel&&!bought;
+
+  return `
+  <div class="gpu">
+
+   <div class="gpu-icon">${u[4]}</div>
+
+   <h3>${u[0]}</h3>
+
+   <small>${u[1]}</small>
+
+   <p class="price">
+   ${u[2].toLocaleString("ru-RU")} BABCOIN
+   </p>
+
+   <button
+   onclick="buyTap(${id})"
+   ${bought||locked||game.balance<u[2]?"disabled":""}>
+   ${bought?"КУПЛЕНО":locked?"ЗАКРЫТО":"УЛУЧШИТЬ"}
    </button>
-  </div>`;
+
+  </div>
+  `;
+
  }).join("");
+
+ // PLAYER RANK
 
  document.getElementById("rank").innerText=
  game.total>=100000?"BABCOIN LEGEND":
  game.total>=10000?"MASTER MINER":
- game.total>=1000?"PRO MINER":"NOVICE MINER";
+ game.total>=1000?"PRO MINER":
+ "NOVICE MINER";
 
  updateAchievements();
+
  save();
+
 }
 
-function tapCoin(){
- let reward=game.tapPower;
- game.balance+=reward;
- game.total+=reward;
- game.taps++;
- combo++;
+// MINING TIMER
 
- let bonus=0;
- if(combo>=10){
-  bonus=10;
-  game.balance+=bonus;
-  game.total+=bonus;
-  combo=0;
-  document.getElementById("tapMessage").innerText="🔥 COMBO BONUS +10 BABCOIN!";
- }else{
-  document.getElementById("tapMessage").innerText="+"+reward+" BABCOIN!";
- }
-
- document.getElementById("combo").innerText="COMBO: "+combo+" / 10";
- document.getElementById("comboBar").style.width=combo*10+"%";
-
- const f=document.createElement("div");
- f.className="float-coin";
- f.innerText="+"+(reward+bonus)+" BABCOIN";
- document.getElementById("tapArea").appendChild(f);
- setTimeout(()=>f.remove(),850);
-
- clearTimeout(comboTimer);
- comboTimer=setTimeout(()=>{
-  combo=0;
-  document.getElementById("combo").innerText="COMBO: 0 / 10";
-  document.getElementById("comboBar").style.width="0%";
- },2000);
-
- log("TAP! +"+(reward+bonus)+" BABCOIN");
- update();
-}
-
-function buyGPU(id){
- let c=catalog[id];
- if(game.gpus.some(g=>g.id===id)||game.balance<c[2])return;
- game.balance-=c[2];
- game.gpus.push({id,level:1});
- game.purchases++;
- log("GPU PURCHASED: "+c[0]);
- update();
-}
-function upgradeGPU(id){
- let g=game.gpus.find(x=>x.id===id);
- if(!g)return;
- let cost=Math.floor(catalog[id][2]*.6*g.level+50);
- if(game.balance<cost)return;
- game.balance-=cost;
- g.level++;
- log("GPU UPGRADED");
- update();
-}
-function buyTap(id){
- if(id!==game.tapLevel)return;
- let u=tapUpgrades[id];
- if(!u||game.balance<u.cost)return;
- game.balance-=u.cost;
- game.tapPower+=u.power;
- game.tapLevel++;
- log("TAP UPGRADE: "+u.name);
- update();
-}
-function toggleMining(){
- game.mining=!game.mining;
- lastTick=Date.now();
- log(game.mining?"MINING STARTED":"MINING STOPPED");
- update();
-}
 function tick(){
- let now=Date.now();
- let seconds=Math.min((now-lastTick)/1000,5);
+
+ const now=Date.now();
+
+ const seconds=Math.min(
+  (now-lastTick)/1000,
+  5
+ );
+
  lastTick=now;
+
  if(game.mining){
-  let earned=speed()*efficiency()*seconds;
+
+  const earned=speed()*seconds;
+
   game.balance+=earned;
+
   game.total+=earned;
-  game.temp=Math.min(110,game.temp+seconds*.002*speed());
+
  }
+
  update();
+
 }
-function coolDown(){
- game.temp=Math.max(25,game.temp-20-game.cooling*5);
- log("COOLING ACTIVATED");
- update();
-}
-function dailyBonus(){
- let day=new Date().toLocaleDateString();
- if(game.lastBonus===day){
-  document.getElementById("bonusMessage").innerText="Бонус уже получен сегодня!";
-  return;
- }
- let reward=100;
- game.balance+=reward;
- game.total+=reward;
- game.lastBonus=day;
- document.getElementById("bonusMessage").innerText="+"+reward+" BABCOIN!";
- log("DAILY BONUS CLAIMED");
- update();
-}
-function updateAchievements(){
- let a=[
- ["first","FIRST COIN","Получить первую монету",game.total>=1],
- ["hundred","MINER","Накопить 100 BABCOIN",game.total>=100],
- ["thousand","PRO MINER","Накопить 1000 BABCOIN",game.total>=1000],
- ["collector","GPU COLLECTOR","Купить 3 видеокарты",game.purchases>=3],
- ["tapper","TAP MASTER","Сделать 100 нажатий",game.taps>=100],
- ["clicker","SUPER CLICKER","Улучшить силу тапа",game.tapLevel>=3]
- ];
- a.forEach(x=>{
-  if(x[3]&&!game.achievements.includes(x[0]))game.achievements.push(x[0]);
- });
- document.getElementById("achievements").innerHTML=
- a.map(x=>`<p>${game.achievements.includes(x[0])?"🏆":"🔒"} ${x[1]} — ${x[2]}</p>`).join("");
-}
+
+// RESET
+
 function resetGame(){
- if(!confirm("Сбросить весь прогресс?"))return;
+
+ if(!confirm("Сбросить весь прогресс BABCOIN?"))return;
+
  clearTimeout(comboTimer);
+
  game=fresh();
+
  combo=0;
+
  lastTick=Date.now();
+
  log("GAME RESET");
+
  update();
+
 }
+
+// INITIALIZE
 
 update();
+
 setInterval(tick,1000);
+
 </script>
+
 </body>
 </html>
+
+
+
 
 
 
