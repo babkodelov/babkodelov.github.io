@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BABCOIN MINING</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1020;color:#eaf4ff;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px;text-align:center;
+ background:#141e35;border-bottom:2px solid #00d9ff
+}
+header h1{color:#00e5ff;letter-spacing:4px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
+button{
+ background:#00c9ed;color:#071321;border:0;
+ padding:12px 17px;border-radius:8px;
+ font-weight:bold;cursor:pointer;margin:4px
+}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.secondary{background:#283954;color:white}
+main{max-width:950px;margin:auto;padding:16px}
+.panel{
+ background:#17233a;border:1px solid #304463;
+ border-radius:14px;padding:20px;margin-bottom:16px
+}
+.balance{text-align:center;border-color:#00c9ed}
+.balance h2{font-size:clamp(30px,8vw,48px);color:#00e5ff;margin:12px}
+.stats,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat,.gpu{
+ background:#202e49;padding:15px;border-radius:10px
+}
+.stat small,.gpu small{color:#9cb4d3}
+.gpu h3{color:#6beaff}
+.bar{height:9px;background:#344661;border-radius:8px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:#00d9ff;transition:width .3s}
+.green{color:#54f5a1}
+.orange{color:#ffc36a}
+.red{color:#ff7373}
+.log{font-family:monospace;color:#54f5a1;line-height:1.7}
+.section{display:none}
+.section.active{display:block}
+.hidden{display:none}
+footer{text-align:center;color:#7187a5;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BABCOIN MINING</h1>
+<p>THE DIGITAL GOLD OF 2018</p>
+</header>
+
+<nav>
+<button onclick="showTab('miner')">⛏ MINER</button>
+<button onclick="showTab('market')">🛒 MARKET</button>
+<button onclick="showTab('profile')">🏆 PROFILE</button>
+</nav>
+
+<main>
+
+<section id="miner" class="section active">
+
+<div class="panel balance">
+<p>YOUR BABCOIN BALANCE</p>
+<h2 id="balance">0.0000</h2>
+<p>BABCOIN</p>
+<div class="stats">
+<div class="stat"><small>MINING SPEED</small><h3 id="speed">0</h3>BC/sec</div>
+<div class="stat"><small>TEMPERATURE</small><h3 id="temp">25°C</h3></div>
+<div class="stat"><small>GPU COUNT</small><h3 id="count">0</h3></div>
+</div>
+<br>
+<button id="start" onclick="toggleMining()">▶ START MINING</button>
+</div>
+
+<div class="panel">
+<h3>🌡 FARM TEMPERATURE</h3>
+<div class="bar"><div id="heatbar" class="fill"></div></div>
+<p id="heatmessage">Система охлаждения работает нормально.</p>
+<button onclick="coolDown()" class="secondary">❄ EMERGENCY COOLING</button>
+</div>
+
+<div class="panel">
+<h3>🎮 MY GRAPHICS CARDS</h3>
+<div class="cards" id="mycards"></div>
+</div>
+
+</section>
+
+<section id="market" class="section">
+<div class="panel">
+<h2>🛒 GPU MARKET</h2>
+<p>Покупай оборудование, чтобы увеличить добычу.</p>
+<div class="cards" id="shop"></div>
+</div>
+<div class="panel">
+<h2>⚙ UPGRADES</h2>
+<div class="stat">
+<h3>🚀 Overclock</h3>
+<p>Увеличивает производительность фермы на 15% за уровень.</p>
+<p id="overclockInfo"></p>
+<button onclick="upgradeOverclock()">UPGRADE</button>
+</div>
+<br>
+<div class="stat">
+<h3>❄ Cooling system</h3>
+<p>Уменьшает нагрев оборудования.</p>
+<p id="coolingInfo"></p>
+<button onclick="upgradeCooling()">UPGRADE COOLING</button>
+</div>
+</div>
+</section>
+
+<section id="profile" class="section">
+<div class="panel">
+<h2>🏆 PLAYER PROFILE</h2>
+<h3 id="rank">NOVICE MINER</h3>
+<p>Всего добыто: <b id="total">0</b> BABCOIN</p>
+<p>Покупок видеокарт: <b id="purchases">0</b></p>
+<button onclick="dailyBonus()">🎁 DAILY BONUS</button>
+<p id="bonusMessage"></p>
+</div>
+<div class="panel">
+<h2>🏅 ACHIEVEMENTS</h2>
+<div id="achievements"></div>
+</div>
+</section>
+
+<div class="panel">
+<h3>💻 SYSTEM LOG</h3>
+<div id="log" class="log">> BABCOIN SYSTEM ONLINE</div>
+</div>
+
+<div style="text-align:center">
+<button class="secondary" onclick="resetGame()">RESET GAME</button>
+</div>
+
+</main>
+
+<footer>
+BABCOIN MINING SIMULATOR · 2018 EDITION
+<br>Virtual game currency. No real cryptocurrency mining.
+</footer>
+
+<script>
+const catalog=[
+ {name:"GTX 1060",power:.05,price:0},
+ {name:"GTX 1080",power:.12,price:100},
+ {name:"RTX 2080",power:.30,price:350},
+ {name:"RTX 3090",power:.75,price:1000},
+ {name:"RTX 4090",power:1.5,price:3000},
+ {name:"RTX 5090",power:3,price:10000}
+];
+
+const fresh=()=>({
+ balance:0,total:0,
+ mining:false,temp:25,
+ overclock:0,cooling:0,
+ purchases:0,last:Date.now(),
+ lastBonus:"",
+ gpus:[{id:0,level:1}],
+ achievements:[]
+});
+
+let game;
+try{
+ game=JSON.parse(localStorage.getItem("babcoin_save"))||fresh();
+ if(!Array.isArray(game.gpus))game=fresh();
+}catch(e){game=fresh()}
+
+let lastTick=Date.now();
+let timer=null;
+
+function speed(){
+ return game.gpus.reduce((s,g)=>{
+  return s+catalog[g.id].power*g.level;
+ },0)*(1+game.overclock*.15);
+}
+
+function efficiency(){
+ return game.temp>85?Math.max(.25,1-(game.temp-85)/40):1;
+}
+
+function log(t){
+ document.getElementById("log").innerText="> "+t;
+}
+
+function save(){
+ game.last=Date.now();
+ localStorage.setItem("babcoin_save",JSON.stringify(game));
+}
+
+function accrue(seconds){
+ if(!game.mining)return;
+ const elapsed=Math.min(seconds,28800);
+ const amount=speed()*efficiency()*elapsed;
+ game.balance+=amount;
+ game.total+=amount;
+ game.temp=Math.min(110,game.temp+elapsed*.002*speed()*(1+game.overclock*.3));
+}
+
+function tick(){
+ const now=Date.now();
+ accrue((now-lastTick)/1000);
+ lastTick=now;
+ update();
+}
+
+function toggleMining(){
+ game.mining=!game.mining;
+ lastTick=Date.now();
+ log(game.mining?"MINING STARTED":"MINING STOPPED");
+ update();
+}
+
+function buy(id){
+ const gpu=catalog[id];
+ if(game.balance<gpu.price)return;
+ if(game.gpus.some(g=>g.id===id))return;
+ game.balance-=gpu.price;
+ game.gpus.push({id,level:1});
+ game.purchases++;
+ log("GPU INSTALLED: "+gpu.name);
+ update();
+}
+
+function upgrade(id){
+ const g=game.gpus.find(x=>x.id===id);
+ if(!g)return;
+ const cost=Math.floor(catalog[id].price*.6*g.level+50);
+ if(game.balance<cost)return;
+ game.balance-=cost;
+ g.level++;
+ log(catalog[id].name+" UPGRADED");
+ update();
+}
+
+function upgradeOverclock(){
+ const cost=Math.floor(250*Math.pow(2,game.overclock));
+ if(game.balance<cost)return;
+ game.balance-=cost;
+ game.overclock++;
+ log("OVERCLOCK LEVEL INCREASED");
+ update();
+}
+
+function upgradeCooling(){
+ const cost=Math.floor(200*Math.pow(2,game.cooling));
+ if(game.balance<cost)return;
+ game.balance-=cost;
+ game.cooling++;
+ log("COOLING SYSTEM UPGRADED");
+ update();
+}
+
+function coolDown(){
+ game.temp=Math.max(25,game.temp-20-game.cooling*5);
+ log("EMERGENCY COOLING ACTIVATED");
+ update();
+}
+
+function dailyBonus(){
+ const today=new Date().toLocaleDateString();
+ if(game.lastBonus===today){
+  document.getElementById("bonusMessage").innerText=
+  "Бонус уже получен сегодня!";
+  return;
+ }
+ const reward=100+game.purchases*25;
+ game.balance+=reward;
+ game.total+=reward;
+ game.lastBonus=today;
+ document.getElementById("bonusMessage").innerText=
+ "+"+reward+" BABCOIN получено!";
+ log("DAILY BONUS: "+reward+" BABCOIN");
+ update();
+}
+
+function showTab(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function updateAchievements(){
+ const list=[
+  ["first","FIRST COIN","Добыть 1 BABCOIN",game.total>=1],
+  ["hundred","MINER","Добыть 100 BABCOIN",game.total>=100],
+  ["thousand","PRO MINER","Добыть 1000 BABCOIN",game.total>=1000],
+  ["collector","GPU COLLECTOR","Купить 3 видеокарты",game.purchases>=3],
+  ["overclock","OVERCLOCKER","Улучшить разгон",game.overclock>=1]
+ ];
+ list.forEach(a=>{
+  if(a[3]&&!game.achievements.includes(a[0]))
+   game.achievements.push(a[0]);
+ });
+ document.getElementById("achievements").innerHTML=
+ list.map(a=>`<p>${game.achievements.includes(a[0])?"🏆":"🔒"} ${a[1]} — ${a[2]}</p>`).join("");
+}
+
+function update(){
+ document.getElementById("balance").innerText=game.balance.toFixed(4);
+ document.getElementById("speed").innerText=(speed()*efficiency()).toFixed(3);
+ document.getElementById("temp").innerText=Math.round(game.temp)+"°C";
+ document.getElementById("count").innerText=game.gpus.length;
+ document.getElementById("total").innerText=game.total.toFixed(2);
+ document.getElementById("purchases").innerText=game.purchases;
+
+ const bar=document.getElementById("heatbar");
+ bar.style.width=Math.min(100,game.temp)+"%";
+ bar.style.background=game.temp>85?"#ff5252":"#00d9ff";
+
+ document.getElementById("heatmessage").innerText=
+ game.temp>85?"⚠ OVERHEATING! Mining efficiency reduced.":
+ "Система охлаждения работает нормально.";
+
+ document.getElementById("start").innerText=
+ game.mining?"■ STOP MINING":"▶ START MINING";
+
+ document.getElementById("mycards").innerHTML=
+ game.gpus.map(g=>{
+  const c=catalog[g.id];
+  const cost=Math.floor(c.price*.6*g.level+50);
+  return `<div class="gpu">
+   <h3>🎮 ${c.name}</h3>
+   <p>LEVEL ${g.level}</p>
+   <p>${(c.power*g.level).toFixed(2)} BC/sec</p>
+   <small>Upgrade: ${cost} BC</small><br>
+   <button onclick="upgrade(${g.id})"
+   ${game.balance<cost?"disabled":""}>UPGRADE</button>
+  </div>`;
+ }).join("");
+
+ document.getElementById("shop").innerHTML=
+ catalog.map((c,id)=>{
+  const owned=game.gpus.some(g=>g.id===id);
+  return `<div class="gpu">
+   <h3>🎮 ${c.name}</h3>
+   <p>${c.power} BC/sec</p>
+   <p>${owned?"OWNED":c.price+" BABCOIN"}</p>
+   <button onclick="buy(${id})"
+   ${owned||game.balance<c.price?"disabled":""}>
+   ${owned?"PURCHASED":"BUY GPU"}
+   </button>
+  </div>`;
+ }).join("");
+
+ const ocCost=Math.floor(250*Math.pow(2,game.overclock));
+ const ccCost=Math.floor(200*Math.pow(2,game.cooling));
+
+ document.getElementById("overclockInfo").innerText=
+ "Level "+game.overclock+" · Cost "+ocCost+" BABCOIN";
+ document.getElementById("coolingInfo").innerText=
+ "Level "+game.cooling+" · Cost "+ccCost+" BABCOIN";
+
+ document.getElementById("rank").innerText=
+ game.total>=10000?"CRYPTO LEGEND":
+ game.total>=1000?"PRO MINER":
+ game.total>=100?"EXPERIENCED MINER":"NOVICE MINER";
+
+ updateAchievements();
+ save();
+}
+
+function resetGame(){
+ if(!confirm("Сбросить весь прогресс?"))return;
+ clearInterval(timer);
+ game=fresh();
+ lastTick=Date.now();
+ log("NEW GAME CREATED");
+ update();
+}
+
+const offlineSeconds=game.mining?
+ Math.min(28800,(Date.now()-game.last)/1000):0;
+
+if(offlineSeconds>1){
+ accrue(offlineSeconds);
+ log("OFFLINE REWARD: MINING RESTORED");
+}
+
+lastTick=Date.now();
+update();
+timer=setInterval(tick,1000);
+</script>
+</body>
+</html>
